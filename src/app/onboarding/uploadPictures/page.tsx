@@ -146,7 +146,7 @@ export default function UploadPicturesPage() {
 
             // 1MB safety check
             if (compressedFile.size > 1024 * 1024) {
-                setCompressionError("Image is too complex to compress under 1MB. Please try a simpler photo.");
+                setCompressionError("Choose a smaller image.");
                 return;
             }
 
@@ -163,7 +163,7 @@ export default function UploadPicturesPage() {
             if (uploadRes.ok && uploadRes.data?.profile_picture_url) {
                 setPhotos(uploadRes.data.profile_picture_url);
             } else {
-                setCompressionError("Failed to upload image. Please try again.");
+                setCompressionError("Unable to upload image. Try again.");
             }
         } catch (error) {
             console.error("Image compression/upload failed:", error);

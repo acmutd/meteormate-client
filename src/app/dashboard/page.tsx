@@ -105,6 +105,7 @@ export default function Discover() {
     
             <div className="flex justify-center py-7">
                 <ProfileCard
+                    reporteeUid="temporary-discover-profile-uid"
                     name="Aastha Sheth"
                     subtitle="Comp sci. major - senior"
                     images={["/p2.png", "/p3.jpg","/p2.png"]}
