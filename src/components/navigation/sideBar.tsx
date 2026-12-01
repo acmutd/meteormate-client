@@ -7,6 +7,7 @@ import { doSignOut } from "@/firebase/auth";
 import {
     DiscoverIcon,
     MatchesIcon,
+    GroupsIcon,
     MessagesIcon,
     SettingsIcon,
     ProfileIcon,
@@ -19,6 +20,7 @@ export default function Sidebar() {
     const items = [
         { label: "Discover", href: "/dashboard", icon: DiscoverIcon },
         { label: "Matches", href: "/dashboard/matches", icon: MatchesIcon },
+        { label: "Roommate Groups", href: "/dashboard/groups", icon: GroupsIcon },
         { label: "Notification", href: "/dashboard/notify", icon: MessagesIcon },
         { label: "Profile", href: "/dashboard/profile", icon: ProfileIcon },
     ];
@@ -31,7 +33,7 @@ export default function Sidebar() {
     };
 
     const navItemClass = (active: boolean) =>
-        `w-full flex items-center gap-3 px-5 py-2 rounded-md transition cursor-pointer ${
+        `w-full flex items-center gap-3 px-4 py-2 rounded-md transition cursor-pointer ${
             active
                 ? "bg-gradient-to-r from-primary to-secondary text-white shadow-md"
                 : "text-gray-700 hover:bg-gray-50"
