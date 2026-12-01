@@ -19,11 +19,11 @@ export default function ContactUs() {
                         <h2 className="outfit-regular text-lg text-white">Contact Us</h2>
                         <div className="flex flex-col gap-2 outfit-regular text-sm text-white/60">
                             <div className="flex items-center gap-2">
-                                <MapPin className="h-3.5 w-3.5 text-[#509275]" />
+                                <MapPin className="h-3.5 w-3.5 text-primary" />
                                 <span>University of Texas at Dallas</span>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Mail className="h-3.5 w-3.5 text-[#509275]" />
+                                <Mail className="h-3.5 w-3.5 text-primary" />
                                 <a href="mailto:MeteorMateSupport@gmail.com" className="transition-colors hover:text-white">
                                     MeteorMateSupport@gmail.com
                                 </a>
@@ -44,7 +44,7 @@ export default function ContactUs() {
                         <h2 className="oranienbaum-regular text-2xl text-white">MeteorMate</h2>
                         <nav aria-label="Footer navigation" className="mt-3 flex gap-8 outfit-regular text-sm text-white/60">
                             <a href="#" className="transition-colors hover:text-white">Home</a>
-                            <a href="#aboutUs" className="transition-colors hover:text-white">About us</a>
+                            <span className="cursor-default">About us</span>
                             <a href="#contactUs" className="transition-colors hover:text-white">Contact us</a>
                         </nav>
                     </div>
@@ -92,9 +92,6 @@ export default function ContactUs() {
                         Powered by ACM Development
                     </a>
                     <div className="flex justify-center gap-8 md:flex-1 md:justify-end">
-                        <button className="transition-colors hover:text-white/70" onClick={() => router.push("/privacy")}>
-                            Terms
-                        </button>
                         <button className="transition-colors hover:text-white/70" onClick={() => router.push("/privacy")}>
                             Privacy
                         </button>

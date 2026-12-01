@@ -10,7 +10,7 @@ const features = [
   { icon: Heart, title: 'Make lasting connections' },
   { icon: Shield, title: 'Safe & Verified' },
   { icon: Users, title: 'Lifestyle Compatibility' },
-  { icon: Filter, title: 'Smart Filters That Idk...' },
+  { icon: Filter, title: 'Filter What Matters Most' },
   { icon: Phone, title: 'Real Conversations' },
 ];
 
@@ -23,10 +23,10 @@ export default function GetStarted() {
             id="getStarted"
             className="min-h-screen text-white flex flex-col items-center justify-center"
         >
-            <div className="flex flex-col items-center">
-                <p className="text-3xl font-light">* more than just a match</p>
-                <h3 className="outfit-bold text-6xl">Find The <span className="bg-[linear-gradient(90deg,#FF9100_23.08%,#FFC94C_65.87%)] bg-clip-text text-transparent">Perfect</span> Roommate</h3>
-                <p className="text-3xl font-light text-center w-240">Whether you’re an early bird or a night owl, a neat freak or a cozy creative. MeteorMate will help you find someone who fits your vibe.</p>
+            <div className="flex w-full flex-col items-center px-6 text-center">
+                <p className="text-xl sm:text-2xl md:text-3xl font-light">* more than just a match</p>
+                <h3 className="outfit-bold text-4xl sm:text-5xl md:text-6xl text-balance">Find The <span className="bg-[linear-gradient(90deg,#FF9100_23.08%,#FFC94C_65.87%)] bg-clip-text text-transparent">Perfect</span> Roommate</h3>
+                <p className="text-lg sm:text-2xl md:text-3xl font-light text-center text-pretty w-full max-w-[960px]">Whether you’re an early bird or a night owl, a neat freak or a cozy creative. MeteorMate will help you find someone who fits your vibe.</p>
             </div>
 
             {/*Grid for features*/}

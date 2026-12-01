@@ -3,23 +3,17 @@
 import LandingPageMatchCard, { type LandingPageMatchCardProps } from "@/components/cardComponent/LandingPageMatchCard";
 import MatchConstellation from "@/components/landing/MatchConstellation";
 import StarsBackground from "@/components/landing/StarsBackground";
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 
-// Edit each position directly: left/top accept percentages or pixel numbers.
-// Percentages refer to the page's 1440:4000 card canvas; width and marginTop are pixels.
-// translateX(-50%) centers the card on left; translateX(-100%) aligns its right edge.
+// Responsive positions relative to the hero constellation canvas (keeps the
+// 2xl desktop composition intact while scaling cleanly down to smaller screens).
 export const LANDING_MATCHES: {
-    position: CSSProperties;
+    positionClassName: string;
     card: LandingPageMatchCardProps;
 }[] = [
     {
-        position: {
-            left: "81.82734%",
-            top: "5.773413%",
-            width: 384,
-            transform: "translateX(-50%)",
-            marginTop: -32,
-        },
+        positionClassName:
+            "right-0 top-[37%] w-[224px] md:w-[244px] lg:right-0 lg:top-[32%] lg:w-[270px] xl:right-[2%] xl:top-[26%] xl:w-[332px] 2xl:right-[4%] 2xl:top-[25%] 2xl:w-[384px]",
         card: {
             name: "Amelia B.",
             initials: "AB",
@@ -32,12 +26,8 @@ export const LANDING_MATCHES: {
         },
     },
     {
-        position: {
-            left: "61.370425%",
-            top: "9.889571%",
-            width: 384,
-            transform: "translateX(-50%)",
-        },
+        positionClassName:
+            "left-[8%] top-[69%] w-[224px] md:left-[10%] md:top-[67%] md:w-[244px] lg:left-[14%] lg:top-[64%] lg:w-[270px] xl:left-[18%] xl:top-[62%] xl:w-[332px] 2xl:left-[20%] 2xl:top-[60%] 2xl:w-[384px]",
         card: {
             name: "Noah R.",
             initials: "NR",
@@ -50,13 +40,8 @@ export const LANDING_MATCHES: {
         },
     },
     {
-        position: {
-            left: "65.084837%",
-            top: "4.019427%",
-            width: 384,
-            transform: "translateX(-100%)",
-            marginTop: 16,
-        },
+        positionClassName:
+            "left-0 top-[8%] w-[224px] md:top-[12%] md:w-[244px] lg:left-0 lg:top-[14%] lg:w-[270px] xl:left-[1%] xl:top-[20%] xl:w-[332px] 2xl:left-[5%] 2xl:top-[21%] 2xl:w-[384px]",
         card: {
             name: "Sofia K.",
             initials: "SK",
@@ -75,14 +60,17 @@ export default function LandingMatchCards({ layout = "stacked" }: { layout?: "de
 
     if (layout === "desktop") {
         return (
-            <div className="absolute inset-0 hidden 2xl:block">
-                <div className="pointer-events-none absolute left-[42%] right-0 top-[1%] h-[16%]" aria-hidden="true">
+            <div className="relative w-full aspect-[0.92/1] md:aspect-[1.05/1] lg:aspect-[1.3/1] xl:aspect-[1.52/1] 2xl:aspect-[1.55/1]">
+                <div className="pointer-events-none absolute -inset-x-4 -inset-y-6" aria-hidden="true">
                     <StarsBackground count={64} opacity={0.45} fixed={false} background={false} />
                 </div>
                 <MatchConstellation cardsRef={cardsRef} layout={layout} />
                 <ul ref={cardsRef} className="absolute inset-0" aria-label="Example roommate matches">
-                    {LANDING_MATCHES.map(({ position, card }) => (
-                        <li key={card.initials} className="absolute [&>div]:max-w-none" style={position}>
+                    {LANDING_MATCHES.map(({ positionClassName, card }) => (
+                        <li
+                            key={card.initials}
+                            className={`absolute [&>div]:max-w-none ${positionClassName}`}
+                        >
                             <LandingPageMatchCard {...card} />
                         </li>
                     ))}
@@ -91,9 +79,9 @@ export default function LandingMatchCards({ layout = "stacked" }: { layout?: "de
         );
     }
 
-    // Keep the examples below the hero until there is room beside its text.
+    // Stack below the hero only on narrow mobile screens where side-by-side cannot fit.
     return (
-        <div className="relative mx-auto mb-24 w-full max-w-sm px-6 2xl:hidden" aria-label="Example roommate matches">
+        <div className="relative mx-auto mb-24 w-full max-w-sm px-6 sm:hidden" aria-label="Example roommate matches">
             <div className="pointer-events-none absolute -inset-x-20 -inset-y-6" aria-hidden="true">
                 <StarsBackground count={36} opacity={0.45} fixed={false} background={false} />
             </div>

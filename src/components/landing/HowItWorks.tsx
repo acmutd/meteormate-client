@@ -1,6 +1,8 @@
 "use client";
+import { useRef } from "react";
 import Image from "next/image";
 import LandingSection from "./LandingSection";
+import { useCursorProximityGlow } from "@/hooks/useCursorProximityGlow";
 
 interface FeatureCardProps {
     number: number;
@@ -36,28 +38,79 @@ function FeatureCard({
     description,
     connectNext = false,
 }: FeatureCardProps) {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const connectorRef = useRef<HTMLDivElement>(null);
+    useCursorProximityGlow(cardRef, { radius: 220 });
+    useCursorProximityGlow(connectorRef, { radius: 200 });
+
     return (
-        <div
-            className={`group relative z-10 flex h-[323px] w-[250px] flex-col items-center rounded-[10px] border-[0.8px] border-transparent bg-[linear-gradient(#1A1919,#1A1919),radial-gradient(46.34%_46.47%_at_49.53%_53.53%,#F8E1CB_0%,#FCD59F_100%)] [background-clip:padding-box,border-box] [background-origin:border-box] px-5 pt-[14px] text-center font-[family-name:var(--font-outfit)] transition-colors duration-300 hover:bg-[linear-gradient(#211F1C,#211F1C),radial-gradient(46.34%_46.47%_at_49.53%_53.53%,#F8E1CB_0%,#FCD59F_100%)] ${
-                connectNext
-                    ? "after:absolute after:left-full after:top-1/2 after:hidden after:h-[3px] after:w-[76px] after:bg-gradient-to-r after:from-[#FF9100]/30 after:to-[#FFC94C]/30 after:content-[''] lg:after:block"
-                    : ""
-            }`}
-        >
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#FF9100_57.21%,#FFC94C_100%)] font-[family-name:var(--font-orelega-one)] text-base font-bold leading-none text-white">
-                {number}
+        <div className="relative z-10">
+            <div
+                ref={cardRef}
+                className="group relative h-[323px] w-[250px] rounded-[10px] p-[1px] font-[family-name:var(--font-outfit)]"
+                style={{
+                    background:
+                        "radial-gradient(46.34% 46.47% at 49.53% 53.53%, rgba(248, 225, 203, 0.4) 0%, rgba(252, 213, 159, 0.4) 100%)",
+                }}
+            >
+                {/* Cursor-tracking glowing border layer (matches hero match cards & constellation) */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[10px]"
+                    style={{
+                        background:
+                            "radial-gradient(circle 220px at var(--glow-x, -999px) var(--glow-y, -999px), #FFE0A3 0%, #FFAB24 30%, #E87C00 58%, transparent 78%)",
+                        opacity: "var(--glow-opacity, 0)",
+                    }}
+                />
+
+                {/* Card surface */}
+                <div className="relative z-10 flex h-full w-full flex-col items-center overflow-hidden rounded-[9px] bg-[#1A1919] px-5 pt-[14px] text-center transition-colors duration-300 group-hover:bg-[#211F1C]">
+                    {/* Subtle cursor-tracking inner illumination */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-[9px]"
+                        style={{
+                            background:
+                                "radial-gradient(circle 220px at var(--glow-x, -999px) var(--glow-y, -999px), rgba(255, 160, 36, 0.14) 0%, transparent 70%)",
+                            opacity: "var(--glow-opacity, 0)",
+                        }}
+                    />
+
+                    <div className="relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#FF9100_57.21%,#FFC94C_100%)] font-[family-name:var(--font-orelega-one)] text-base font-bold leading-none text-white">
+                        {number}
+                    </div>
+                    <div className="relative z-10 mt-4 flex h-[130px] w-[130px] shrink-0 items-center justify-center rounded-full border border-[#29251F] bg-[#201E1A] transition-transform duration-300 group-hover:scale-105">
+                        <FeatureIcon icon={icon} />
+                    </div>
+                    <div className="relative z-10 mt-4 space-y-2">
+                        <h3 className="text-center text-2xl font-medium text-white transition-colors group-hover:text-primary">
+                            {title}
+                        </h3>
+                        <p className="text-center text-sm font-light leading-[19px] text-[#EEEEEE]">
+                            {description}
+                        </p>
+                    </div>
+                </div>
             </div>
-            <div className="mt-4 flex h-[130px] w-[130px] shrink-0 items-center justify-center rounded-full border border-[#29251F] bg-[#201E1A] transition-transform duration-300 group-hover:scale-105">
-                <FeatureIcon icon={icon} />
-            </div>
-            <div className="mt-4 space-y-2">
-                <h3 className="text-center text-2xl font-medium text-white transition-colors group-hover:text-primary">
-                    {title}
-                </h3>
-                <p className="text-center text-sm font-light leading-[19px] text-[#EEEEEE]">
-                    {description}
-                </p>
-            </div>
+
+            {connectNext && (
+                <div
+                    ref={connectorRef}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-full top-1/2 hidden h-[3px] w-[76px] -translate-y-1/2 bg-gradient-to-r from-[#FF9100]/30 to-[#FFC94C]/30 lg:block"
+                >
+                    <div
+                        className="absolute inset-0"
+                        style={{
+                            background:
+                                "radial-gradient(circle 200px at var(--glow-x, -999px) var(--glow-y, -999px), #FFE0A3 0%, #FFAB24 35%, rgba(255, 145, 0, 0.4) 75%, transparent 100%)",
+                            opacity: "var(--glow-opacity, 0)",
+                            filter: "drop-shadow(0 0 4px rgb(255 145 0 / 75%))",
+                        }}
+                    />
+                </div>
+            )}
         </div>
     );
 }

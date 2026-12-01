@@ -9,13 +9,13 @@ type Scene = { cards: Point[]; width: number; height: number };
 const STAR_PATH = "M50 0 Q55 45 100 50 Q55 55 50 100 Q45 55 0 50 Q45 45 50 0 Z";
 
 const DESKTOP_STARS = [
-    { x: 0.45, y: 0.018, size: 20 },
-    { x: 0.67, y: 0.025, size: 14 },
-    { x: 0.94, y: 0.039, size: 32 },
-    { x: 0.96, y: 0.088, size: 18 },
-    { x: 0.87, y: 0.133, size: 42 },
-    { x: 0.53, y: 0.148, size: 28 },
-    { x: 0.45, y: 0.105, size: 16 },
+    { x: 0.12, y: 0.03, size: 20 },
+    { x: 0.48, y: 0.08, size: 14 },
+    { x: 0.94, y: 0.18, size: 32 },
+    { x: 0.97, y: 0.54, size: 18 },
+    { x: 0.82, y: 0.85, size: 42 },
+    { x: 0.26, y: 0.96, size: 28 },
+    { x: 0.12, y: 0.65, size: 16 },
 ];
 
 export default function MatchConstellation({
@@ -32,8 +32,16 @@ export default function MatchConstellation({
     const [scene, setScene] = useState<Scene | null>(null);
 
     useEffect(() => {
+        const GLOW_RADIUS = 200;
         let cursor: Point | null = null;
         let frame = 0;
+        let isGlowVisible = false;
+
+        const hideGlow = () => {
+            if (!isGlowVisible) return;
+            isGlowVisible = false;
+            glowRef.current?.setAttribute("opacity", "0");
+        };
 
         const updateGlow = () => {
             frame = 0;
@@ -44,13 +52,23 @@ export default function MatchConstellation({
 
             const bounds = svg.getBoundingClientRect();
             if (!bounds.width || !bounds.height) {
-                glow.setAttribute("opacity", "0");
+                hideGlow();
+                return;
+            }
+
+            const dx = Math.max(bounds.left - cursor.x, 0, cursor.x - bounds.right);
+            const dy = Math.max(bounds.top - cursor.y, 0, cursor.y - bounds.bottom);
+            if (Math.hypot(dx, dy) > GLOW_RADIUS) {
+                hideGlow();
                 return;
             }
 
             gradient.setAttribute("cx", String(cursor.x - bounds.left));
             gradient.setAttribute("cy", String(cursor.y - bounds.top));
-            glow.setAttribute("opacity", "1");
+            if (!isGlowVisible) {
+                isGlowVisible = true;
+                glow.setAttribute("opacity", "1");
+            }
         };
 
         const scheduleUpdate = () => {
@@ -61,7 +79,7 @@ export default function MatchConstellation({
             cursor = null;
             window.cancelAnimationFrame(frame);
             frame = 0;
-            glowRef.current?.setAttribute("opacity", "0");
+            hideGlow();
         };
 
         const handlePointerMove = (event: PointerEvent) => {
@@ -130,10 +148,11 @@ export default function MatchConstellation({
         const [amelia, noah, sofia] = scene.cards;
 
         if (layout === "desktop") {
+            const starScale = Math.max(0.55, Math.min(1, scene.width / 870));
             stars = DESKTOP_STARS.map((star) => ({
-                ...star,
                 x: star.x * scene.width,
                 y: star.y * scene.height,
+                size: star.size * starScale,
             }));
             paths = [
                 [sofia, stars[0], stars[1], amelia],
