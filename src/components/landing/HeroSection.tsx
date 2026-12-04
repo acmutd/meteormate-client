@@ -1,60 +1,50 @@
 "use client";
-import Image from "next/image";
-import {Link} from "react-scroll";
-import {ArrowRight} from "lucide-react";
+import { Link } from "react-scroll";
+import { ArrowRight } from "lucide-react";
+import LandingMatchCards from "./LandingMatchCards";
 
 export default function HeroSection() {
     return (
         <section
-            className="relative min-h-[100vh] w-full flex items-center justify-center overflow-hidden bg-black pt-32 pb-20 lg:pt-40">
+            className="relative min-h-[100vh] w-full flex items-center justify-center overflow-hidden pt-24 pb-12 sm:pt-24 sm:pb-12 md:pt-28 md:pb-16 lg:pt-32 lg:pb-20 2xl:pt-28 2xl:pb-16">
 
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-black via-zinc-950/90 to-black"/>
-            <div
-                className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[800px] bg-gradient-to-br from-[#E87500]/8 via-orange-500/3 to-[#154734]/8 blur-[200px] rounded-full animate-pulse-slow"/>
-            <div
-                className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-tl from-[#154734]/15 to-transparent blur-[150px]"/>
-
-            <div className="container mx-auto px-6 z-10 relative">
-                <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-24">
-
-                    {/* Text */}
-                    <div className="text-center lg:text-left max-w-lg lg:max-w-xl order-2 lg:order-1 lg:row-start-1">
+            <div className="w-full max-w-[1536px] mx-auto px-5 sm:px-6 lg:px-8 2xl:px-6 z-10 relative">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 sm:gap-3 md:gap-4 lg:gap-6">
+                    <div className="flex flex-col items-start text-left shrink-0 sm:w-[250px] md:w-[300px] lg:w-[360px] xl:w-[440px] 2xl:w-auto 2xl:max-w-xl">
 
                         {/* Badge */}
                         <div
-                            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-semibold text-primary mb-8 mx-auto lg:mx-0">
+                            className="inline-flex items-center gap-2 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-[11px] lg:text-xs font-semibold text-primary mb-5 md:mb-6 lg:mb-7 2xl:mb-8">
                             <span className="relative flex h-2 w-2">
                                 <span className="animate-ping absolute inset-0 rounded-full bg-primary opacity-75"/>
-                                <span className="relative inset-0 rounded-full bg-primary"/>
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"/>
                             </span>
                             Powered by ACM Development
                         </div>
 
-                        <h1 className="text-5xl md:text-6xl lg:text-[5rem] xl:text-7xl font-black tracking-[-0.03em] bg-gradient-to-r from-white via-white/95 to-zinc-200 bg-clip-text text-transparent mb-6 leading-[0.9]">
-                            Find your perfect <br/>
-                            <span
-                                className="block bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                roommate here at UT Dallas.
-                            </span>
+                        <h1 className="text-4xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black tracking-[-0.03em] mb-4 md:mb-5 2xl:mb-6 leading-[1.1]">
+                            <span className="bg-gradient-to-r from-white via-white/95 to-zinc-200 bg-clip-text text-transparent">Find your</span>
+                            <br/>
+                            <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">perfect roommate</span>
+                            <br/>
+                            <span className="bg-gradient-to-r from-white via-white/95 to-zinc-200 bg-clip-text text-transparent">here at UT Dallas</span>
                         </h1>
 
-                        <p className="text-xl md:text-2xl text-zinc-300 mb-10 leading-relaxed max-w-md mx-auto lg:mx-0">
-                            Stop gambling with randoms. Our AI matches you with verified Comets
-                            based on lifestyle, habits, and interests.
+                        <p className="text-lg sm:text-xs md:text-sm lg:text-lg xl:text-xl 2xl:text-2xl text-zinc-300 mb-6 sm:mb-5 md:mb-6 lg:mb-8 2xl:mb-10 leading-relaxed max-w-md sm:max-w-[235px] md:max-w-[280px] lg:max-w-sm 2xl:max-w-md">
+                            Our smart matcher helps you find compatible roommates based on lifestyle, habits, and what matters most to you.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <div className="flex flex-col sm:flex-row gap-3 lg:gap-4">
                             <Link
                                 to="getStarted"
                                 smooth={true}
                                 duration={800}
                                 offset={-100}
-                                className="group relative bg-gradient-to-r from-primary to-secondary group-hover:from-primary-hover group-hover:to-secondary-hover group-hover:shadow-xl text-white font-bold px-8 py-4 rounded-2xl text-lg shadow-2xl hover:shadow-primary-hover/25 hover:scale-[1.02] transition-all duration-300"
+                                className="group bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-black font-semibold px-6 py-3.5 sm:px-3 sm:py-2 md:px-4 md:py-2.5 lg:px-5 lg:py-3 xl:px-7 xl:py-3.5 2xl:px-8 2xl:py-4 rounded-xl lg:rounded-2xl text-base sm:text-xs md:text-sm lg:text-base 2xl:text-lg shadow-lg hover:shadow-orange-500/30 hover:scale-[1.02] transition-all duration-300 cursor-pointer whitespace-nowrap"
                             >
-                                <span className="relative z-10 flex items-center gap-2">
-                  Get Started
-                                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform"/>
+                                <span className="flex items-center gap-1.5 lg:gap-2">
+                                    Start Your Search!
+                                    <ArrowRight className="w-4 h-4 sm:w-3.5 sm:h-3.5 lg:w-5 lg:h-5 group-hover:translate-x-1 transition-transform"/>
                                 </span>
                             </Link>
 
@@ -63,32 +53,15 @@ export default function HeroSection() {
                                 smooth={true}
                                 duration={800}
                                 offset={-100}
-                                className="flex items-center gap-3 px-8 py-4 rounded-2xl border-2 border-white/20 bg-white/5 backdrop-blur-sm text-white font-medium text-lg hover:border-white/40 hover:bg-white/10 transition-all duration-300"
+                                className="flex items-center justify-center gap-3 px-6 py-3.5 sm:px-3 sm:py-2 md:px-4 md:py-2.5 lg:px-5 lg:py-3 xl:px-7 xl:py-3.5 2xl:px-8 2xl:py-4 rounded-xl lg:rounded-2xl border-2 border-orange-500 bg-black text-white font-semibold text-base sm:text-xs md:text-sm lg:text-base 2xl:text-lg hover:bg-orange-500/10 transition-all duration-300 cursor-pointer whitespace-nowrap"
                             >
                                 Learn More
                             </Link>
                         </div>
                     </div>
 
-                    {/* Laptop - Vertically centered, no skew */}
-                    <div
-                        className="relative w-full max-w-2xl lg:max-w-3xl mx-auto lg:mx-0 row-start-1 lg:row-start-auto">
-                        <div className="relative mx-auto w-full aspect-[16/10] max-w-xl lg:max-w-2xl">
-
-                            {/* Laptop glow */}
-                            <div
-                                className="absolute -inset-4 md:-inset-6 bg-gradient-to-br from-[#E87500]/25 via-orange-500/10 to-[#154734]/20 rounded-2xl blur-xl opacity-75"/>
-
-                            {/* Laptop Image - No rotation */}
-                            <Image
-                                src="/laptop_model.webp"
-                                alt="MeteorMate Dashboard"
-                                width={1000}
-                                height={625}
-                                className="w-full h-auto drop-shadow-2xl"
-                                priority
-                            />
-                        </div>
+                    <div className="hidden sm:block relative flex-1 min-w-0">
+                        <LandingMatchCards layout="desktop" />
                     </div>
                 </div>
             </div>
