@@ -13,7 +13,7 @@ import { ImagePlus, LoaderCircle, Trash2, Upload } from "lucide-react";
 import Modal from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/ToastProvider";
 import { submitUserReport } from "@/utils/api/userReports";
-import { compressImage } from "@/utils/imageCompression";
+import { compressImage } from "@/utils/profile_pictures";
 import { deleteReportImages, uploadReportImages } from "@/utils/reportImages";
 
 const MAX_SCREENSHOTS = 5;
