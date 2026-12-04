@@ -545,6 +545,7 @@ export default function Discover() {
                 ) : (
                     <ProfileCard
                         key={match.uid}
+                        reporteeUid={match.uid}
                         name={`${match.profile?.first_name ?? ""} ${match.profile?.last_name ?? ""}`.trim()}
                         subtitle={`${match.profile?.major ?? ""} - ${match.profile?.classification ?? ""}`}
                         images={match.profile?.profile_picture_url ?? []}

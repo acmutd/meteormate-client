@@ -13,6 +13,7 @@ type Chip = {
 
 type MatchUser = {
   id: number;
+  reporteeUid: string;
   name: string;
   image: string;
   images: string[];
@@ -29,6 +30,7 @@ type MatchUser = {
 const mockMatches: MatchUser[] = [
     {
         id: 1,
+        reporteeUid: "temporary-match-user-1",
         name: "Usagi Tanaka",
         image: "/p3.jpg",
         images: ["/p3.jpg", "/p2.png", "/p3.jpg"],
@@ -53,6 +55,7 @@ const mockMatches: MatchUser[] = [
     },
     {
         id: 2,
+        reporteeUid: "temporary-match-user-2",
         name: "Aastha Sheth",
         image: "/p2.png",
         images: ["/p2.png", "/p3.jpg", "/p2.png"],
@@ -77,6 +80,7 @@ const mockMatches: MatchUser[] = [
     },
     {
         id: 3,
+        reporteeUid: "temporary-match-user-3",
         name: "Maya Patel",
         image: "/p2.png",
         images: ["/p2.png", "/p3.jpg"],
@@ -100,6 +104,7 @@ const mockMatches: MatchUser[] = [
     },
     {
         id: 4,
+        reporteeUid: "temporary-match-user-4",
         name: "Zara Ahmed",
         image: "/p3.jpg",
         images: ["/p3.jpg", "/p2.png"],
@@ -233,42 +238,43 @@ export default function Matches() {
                         {filteredMatches.length} Matches
                     </div>
           
-        </div>
-        <AnimatePresence mode="wait">
-        {selectedUser && (
-          <motion.div
-            key={selectedUser.id}
-            layout
-            initial={{ opacity: 0, y: -20, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="mb-8 origin-top"
-          >
-          <div className="mb-8">
-            <ProfileCard
-              name={selectedUser.name}
-              subtitle={selectedUser.major}
-              images={selectedUser.images}
-              tags={[
-                {
-                  label: selectedUser.hasLease ? "Has a lease" : "No lease yet",
-                  tone: "orange",
-                },
-              ]}
-              bio={selectedUser.bio}
-              back={{
-                interests: selectedUser.interests,
-                habits: selectedUser.habits,
-                expandedBio: selectedUser.expandedBio,
-              }}
-              showActions={false}
-              //showSidebar={false}
-            />
-          </div>
-          </motion.div>
-        )}
-        </AnimatePresence>
+                </div>
+                <AnimatePresence mode="wait">
+                    {selectedUser && (
+                        <motion.div
+                            key={selectedUser.id}
+                            layout
+                            initial={{ opacity: 0, y: -20, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            className="mb-8 origin-top"
+                        >
+                            <div className="mb-8">
+                                <ProfileCard
+                                    reporteeUid={selectedUser.reporteeUid}
+                                    name={selectedUser.name}
+                                    subtitle={selectedUser.major}
+                                    images={selectedUser.images}
+                                    tags={[
+                                        {
+                                            label: selectedUser.hasLease ? "Has a lease" : "No lease yet",
+                                            tone: "orange",
+                                        },
+                                    ]}
+                                    bio={selectedUser.bio}
+                                    back={{
+                                        interests: selectedUser.interests,
+                                        habits: selectedUser.habits,
+                                        expandedBio: selectedUser.expandedBio,
+                                    }}
+                                    showActions={false}
+                                //showSidebar={false}
+                                />
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
 
                 {/* and matches grid */}
                 {filteredMatches.length > 0 ? (
@@ -292,8 +298,8 @@ export default function Matches() {
             
                         <h2 className="text-xl font-semibold text-gray-900">No matches found</h2>
                         <p className="mt-2 max-w-md text-sm text-gray-600">
-              Try adjusting your search or keep swiping to find more roommate
-              matches.
+                            Try adjusting your search or keep swiping to find more roommate
+                            matches.
                         </p>
                     </div>
                 )}

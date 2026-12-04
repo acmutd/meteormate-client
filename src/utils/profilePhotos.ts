@@ -1,3 +1,7 @@
+export function isValidPhoto(photo: unknown): photo is string {
+    return typeof photo === "string" && photo.trim().length > 0;
+}
+
 export function countValidPhotos(
     photos: readonly unknown[] | null | undefined,
 ): number {
@@ -5,7 +9,5 @@ export function countValidPhotos(
         return 0;
     }
 
-    return photos.filter(
-        (photo) => typeof photo === "string" && photo.trim().length > 0,
-    ).length;
+    return photos.filter(isValidPhoto).length;
 }
