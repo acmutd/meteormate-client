@@ -30,6 +30,7 @@ const oranienbaum = Oranienbaum({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL("https://meteormate.com"),
     title: "MeteorMate",
     description: "Your UTD roommate match starts here.",
     openGraph: {

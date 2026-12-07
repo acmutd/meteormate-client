@@ -14,7 +14,7 @@ export default function FilterSideBar({
     top3 = [],
 }: FilterSideBarProps) {
     return (
-        <aside className="w-full lg:w-[380px] xl:w-[420px] shrink-0 flex flex-col gap-6 lg:ml-auto lg:items-end">
+        <aside className="mx-auto flex w-full max-w-md flex-col gap-6 sm:max-w-xl lg:max-w-195">
             <Filters />
 
             <RecentActivity
