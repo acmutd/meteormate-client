@@ -86,13 +86,13 @@ export default function GroupDiscoverCard({
     };
 
     return (
-        <div className="w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row justify-center">
-            <div className="flex flex-col flex-1 min-w-0 lg:items-center">
+        <div className="flex w-full justify-center">
+            <div className="flex min-w-0 flex-1 flex-col items-center">
                 <div className="w-full max-w-md sm:max-w-xl lg:max-w-195 relative">
-                    <div className="relative w-full h-[560px] sm:h-[620px] lg:h-[720px]">
-                        <div className="relative h-full w-full rounded-[28px] border border-[#F1EADA] bg-white shadow-sm p-6 overflow-hidden">
+                    <div className="relative h-[560px] max-h-(--discover-card-max-height) w-full sm:h-[620px] lg:h-[720px]">
+                        <div className="relative h-full w-full overflow-y-auto rounded-[28px] border border-[#F1EADA] bg-white p-4 shadow-sm sm:p-6">
                             {/* Header */}
-                            <div className="absolute top-8 left-8 z-40 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm">
+                            <div className="absolute top-6 left-6 z-40 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm sm:top-8 sm:left-8">
                                 {showProfiles ? "Member Profile" : "Group Match"}
                             </div>
 
@@ -110,7 +110,7 @@ export default function GroupDiscoverCard({
                                         ? "Back to group"
                                         : "View member profiles"
                                 }
-                                className="absolute right-8 top-8 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-primary shadow-sm transition hover:bg-orange-50"
+                                className="absolute top-6 right-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-primary shadow-sm transition hover:bg-orange-50 sm:top-8 sm:right-8"
                             >
                                 {showProfiles ? (
                                     <svg
@@ -333,7 +333,7 @@ export default function GroupDiscoverCard({
                                                 </div>
                                             </div>
 
-                                            <div className="mt-5 max-h-[390px] overflow-y-auto pr-1">
+                                            <div className="mt-5">
                                                 <ProfileCardBack
                                                     name={activeMember.name}
                                                     interests={activeMember.interests}
@@ -342,7 +342,7 @@ export default function GroupDiscoverCard({
                                                 />
                                             </div>
 
-                                            <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between">
+                                            <div className="mt-5 flex items-center justify-between">
                                                 <button
                                                     type="button"
                                                     onClick={previousMember}

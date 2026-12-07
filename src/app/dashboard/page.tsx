@@ -498,29 +498,7 @@ export default function Discover() {
     );
 
     return (
-        <div className="relative">
-            {actionError && (
-                <div
-                    role="alert"
-                    className="mx-auto mb-4 max-w-xl rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
-                >
-                    {actionError}
-                    <button
-                        type="button"
-                        className="ml-2 font-semibold underline"
-                        onClick={() => setActionError(null)}
-                    >
-                        Dismiss
-                    </button>
-                </div>
-            )}
-
-            {isSubmitting && (
-                <p className="mb-3 text-center text-sm text-gray-500">
-                    Saving your response...
-                </p>
-            )}
-
+        <div className="mx-auto grid max-w-[74rem] items-start gap-6 @[52rem]/dashboard:grid-cols-[minmax(0,1fr)_minmax(16rem,26.5%)]">
             {/* Group Match Overlay: temporary mock preview */}
             <ItsAGroupMatchOverlay
                 open={showGroupMatch}
@@ -533,7 +511,8 @@ export default function Discover() {
                 }))}
             />
 
-            <div className="flex justify-center py-7">
+            {/* Reserve space in the dashboard viewport for the actions and preview toggle. */}
+            <div className="flex min-w-0 flex-col items-center [--discover-card-max-height:max(10rem,calc(100cqh_-_9rem))]">
                 {showGroup ? (
                     <GroupDiscoverCard
                         members={mockGroupMembers}
@@ -600,24 +579,44 @@ export default function Discover() {
                     />
                 )}
 
-                <FilterSideBar
-                    loadingNotifications={loadingNotifications}
-                    top3={top3}
-                />
-            </div>
+                {actionError && (
+                    <div
+                        role="alert"
+                        className="mt-3 max-w-xl rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+                    >
+                        {actionError}
+                        <button
+                            type="button"
+                            className="ml-2 font-semibold underline"
+                            onClick={() => setActionError(null)}
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                )}
 
-            {/* Temporary group preview toggle */}
-            <div className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2">
+                {isSubmitting && (
+                    <p role="status" className="mt-3 text-center text-sm text-gray-500">
+                        Saving your response...
+                    </p>
+                )}
+
+                {/* Temporary group preview toggle */}
                 <button
                     type="button"
                     onClick={() => setShowGroup((prev) => !prev)}
-                    className="cursor-pointer rounded-full border border-orange-200 bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-lg transition hover:bg-orange-50"
+                    className="mt-3 cursor-pointer rounded-full border border-orange-200 bg-white px-5 py-2.5 text-sm font-semibold text-primary shadow-lg transition hover:bg-orange-50"
                 >
                     {showGroup
                         ? "Preview Individual Match"
                         : "Preview Group Match"}
                 </button>
             </div>
+
+            <FilterSideBar
+                loadingNotifications={loadingNotifications}
+                top3={top3}
+            />
         </div>
     );
 }

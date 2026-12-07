@@ -68,7 +68,7 @@ export default function StackedCarousel({
     return (
         <div className="relative flex w-full items-center gap-4 select-none">
             {/* Stacked Cards */}
-            <div className="relative h-[380px] w-full">
+            <div className="relative h-[var(--profile-carousel-height,380px)] w-full">
                 {Array.from({ length: maxVisible }).map((_, offset) => {
                     const imgIndex = getImageIndex(offset);
                     const isActive = offset === 0;

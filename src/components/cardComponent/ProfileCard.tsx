@@ -91,11 +91,11 @@ export default function ProfileCard({
     // }, [notifications]);
 
     return (
-        <div className="w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row justify-center">
-            <div className="flex flex-col flex-1 min-w-0 lg:items-center">
+        <div className={cn("flex w-full max-w-6xl justify-center", !showActions && "px-4 sm:px-6 lg:px-8")}>
+            <div className="flex min-w-0 flex-1 flex-col items-center">
                 {/* we don't need the old wrapper so here I made the new one just few changes  */}
                 <div className="w-full max-w-md sm:max-w-xl lg:max-w-195 relative">
-                    <div className="[perspective:1200px] relative w-full h-[560px] sm:h-[620px] lg:h-[720px]">
+                    <div className="relative h-[560px] max-h-(--discover-card-max-height) w-full [perspective:1200px] sm:h-[620px] lg:h-[720px]">
                         <div
                             className={cn(
                                 "relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d]",
@@ -117,9 +117,9 @@ export default function ProfileCard({
                                 )}
                             >
                                 {/* use ONE shared outer card shell */}
-                                <div className="relative h-full w-full rounded-[28px] border border-[#F1EADA] bg-white shadow-sm p-6 overflow-hidden">
+                                <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-[#F1EADA] bg-white p-4 shadow-sm sm:p-6">
                                     
-                                    <div className="absolute top-8 right-8 z-30">
+                                    <div className="absolute top-6 right-6 z-30 sm:top-8 sm:right-8">
                                         <button
                                         onClick={() => setShowReportMenu((v) => !v)}
                                         className="cursor-pointer h-10 w-10 flex items-center justify-center rounded-full bg-white/80 backdrop-blur border border-[#F1EADA] shadow-sm hover:bg-gray-100 transition"
@@ -148,44 +148,46 @@ export default function ProfileCard({
                                         )}
                                     </div>
 
-                                    <div className="relative rounded-[22px] overflow-hidden">
-                                        <StackedCarousel images={images} altPrefix={name} />
+                                    <div className="h-full overflow-y-auto pb-20 [--profile-carousel-height:clamp(5rem,calc(var(--discover-card-max-height)_-_12rem),380px)]">
+                                        <div className="relative rounded-[22px] overflow-hidden">
+                                            <StackedCarousel images={images} altPrefix={name} />
 
-                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 py-4">
-                                            <h2 className="text-2xl font-bold text-white drop-shadow-sm">
-                                                {name}
-                                            </h2>
-                                            {subtitle && (
-                                                <p className="text-sm text-white/90 drop-shadow-sm">
-                                                    {subtitle}
-                                                </p>
-                                            )}
+                                            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 py-4">
+                                                <h2 className="text-2xl font-bold text-white drop-shadow-sm">
+                                                    {name}
+                                                </h2>
+                                                {subtitle && (
+                                                    <p className="text-sm text-white/90 drop-shadow-sm">
+                                                        {subtitle}
+                                                    </p>
+                                                )}
+                                            </div>
                                         </div>
+
+                                        {tags.length > 0 && (
+                                            <div className="mt-5 flex flex-wrap gap-3">
+                                                {tags.map((t, i) => (
+                                                    <span
+                                                        key={`${t.label}-${i}`}
+                                                        className={cn(
+                                                            "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium border",
+                                                            t.tone === "gray"
+                                                                ? "bg-gray-50 text-gray-700 border-gray-200"
+                                                                : "bg-primary text-white border-[#FF9100]"
+                                                        )}
+                                                    >
+                                                        {t.label}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {bio && (
+                                            <p className="mt-5 wrap-break-word text-[17px] leading-relaxed text-gray-600">
+                                                {bio}
+                                            </p>
+                                        )}
                                     </div>
-
-                                    {tags.length > 0 && (
-                                        <div className="mt-5 flex flex-wrap gap-3">
-                                            {tags.map((t, i) => (
-                                                <span
-                                                    key={`${t.label}-${i}`}
-                                                    className={cn(
-                                                        "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium border",
-                                                        t.tone === "gray"
-                                                            ? "bg-gray-50 text-gray-700 border-gray-200"
-                                                            : "bg-primary text-white border-[#FF9100]"
-                                                    )}
-                                                >
-                                                    {t.label}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    )}
-
-                                    {bio && (
-                                        <p className="mt-5 text-[17px] leading-relaxed text-gray-600">
-                                            {bio}
-                                        </p>
-                                    )}
                                     {showHint && !flipped && (
                                         <div className="absolute bottom-16 right-4 z-30 animate-fade-in">
                                             <div className="relative bg-white border border-[#F1EADA] shadow-md rounded-xl px-4 py-2 text-sm text-gray-700">
@@ -241,7 +243,7 @@ export default function ProfileCard({
                                 )}
                             >
                                 {/* SAME shared outer card shell to preserve exact shape */}
-                                <div className="relative h-full w-full rounded-[28px] border border-[#F1EADA] bg-white shadow-sm p-6 overflow-hidden">
+                                <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-[#F1EADA] bg-white p-4 shadow-sm sm:p-6">
                                     {/* if back content is taller, allow scrolling INSIDE without changing card height */}
                                     <div className="h-full overflow-auto">
                                         <ProfileCardBack
@@ -294,7 +296,7 @@ export default function ProfileCard({
                             type="button"
                             onClick={onDislike}
                             className="cursor-pointer h-16 w-16 rounded-full border border-[#F1EADA] bg-white shadow-sm hover:shadow-md transition flex items-center justify-center"
-                            aria-label="Dislike"
+                            aria-label="Pass"
                         >
                             <span className="text-3xl text-primary">×</span>
                         </button>
