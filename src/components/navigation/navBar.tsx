@@ -9,10 +9,10 @@ export default function Navbar() {
 
     return (
         <header className="relative z-50 shadow-lg shadow-gray-100">
-            <div className="h-14 w-full flex items-center justify-between px-6 md:px-10 py-10">
+            <div className="flex h-14 w-full items-center justify-between px-3 py-10 sm:px-6 md:px-10">
                 
                 <button
-                    className="relative flex items-center gap-4 group cursor-pointer"
+                    className="group relative flex cursor-pointer items-center gap-2 sm:gap-4"
                     onClick={() => router.push("/dashboard")}
                 >
                     <div className="relative">
@@ -39,7 +39,7 @@ export default function Navbar() {
                     </div>
                 </button>
 
-                <div className="flex gap-6">
+                <div className="flex gap-3 sm:gap-6">
                     <NotificationBell />
                     <ProfileAvatar />
                 </div>

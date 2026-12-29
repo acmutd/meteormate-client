@@ -39,7 +39,7 @@ export default function AppLayout({
     }
 
     return (
-        <div className="h-screen flex flex-col overflow-hidden">
+        <div className="h-dvh flex flex-col overflow-hidden">
             {/* Top Navbar */}
             <Navbar />
 
@@ -47,7 +47,7 @@ export default function AppLayout({
             <div className="flex flex-1 overflow-hidden">
                 <Sidebar />
 
-                <main className="flex-1 p-6 overflow-y-auto w-full">
+                <main className="[container:dashboard_/_size] min-w-0 flex-1 overflow-y-auto p-3 sm:p-6">
                     {children}
                 </main>
             </div>

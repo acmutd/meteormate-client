@@ -11,7 +11,7 @@ export default function RecentActivity({
   top3 = [],
 }: RecentActivityProps) {
   return (
-    <section className="rounded-2xl border w-full lg:w-[75%] border-[#F1EADA] bg-white shadow-sm py-6 px-10 max-h-90 overflow-auto">
+    <section className="max-h-90 overflow-auto rounded-2xl border border-[#F1EADA] bg-white px-6 py-6 shadow-sm">
       <div className="flex items-center gap-2 mb-5">
         <EyeIcon />
         <p className="text-sm font-semibold text-gray-900">
