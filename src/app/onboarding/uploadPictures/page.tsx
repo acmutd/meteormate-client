@@ -146,7 +146,7 @@ export default function UploadPicturesPage() {
 
             // 1MB safety check
             if (compressedFile.size > 1024 * 1024) {
-                setCompressionError("Image is too complex to compress under 1MB. Please try a simpler photo.");
+                setCompressionError("Choose a smaller image.");
                 return;
             }
 

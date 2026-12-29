@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import StackedCarousel from "@/components/cardComponent/imageCarousel";
 import ProfileCardBack from "@/components/cardComponent/ProfileCardBack";
+import ReportUserModal from "@/components/reporting/ReportUserModal";
 import { cn } from "@/utils/cn";
 //Commented out for future implementation of notifications in ProfileCard.
 // import { loadNotifications, type LikeNotification } from "@/lib/notifications";
@@ -33,6 +34,7 @@ type ProfileCardProps = {
     tags?: Tag[];
     bio?: string;
     back?: ProfileBackData;
+    reporteeUid: string;
 
     onDislike?: () => void;
     onRewind?: () => void;
@@ -50,6 +52,7 @@ export default function ProfileCard({
     tags = [],
     bio,
     back,
+    reporteeUid,
     onDislike,
     onLike,
     showActions = true,
@@ -60,6 +63,7 @@ export default function ProfileCard({
     const [peekDown, setPeekDown] = useState(false);
     const [showHint, setShowHint] = useState(true);
     const [showReportMenu, setShowReportMenu] = useState(false);
+    const [showReportModal, setShowReportModal] = useState(false);
     //Commented out for future implementation of notifications in ProfileCard.
     // const [notifications, setNotifications] = useState<LikeNotification[]>([]);
     // const [loadingNotifications, setLoadingNotifications] = useState(true);
@@ -137,8 +141,8 @@ export default function ProfileCard({
                                         <div className="absolute right-0 mt-2 w-30 rounded-xl border border-[#F1EADA] bg-white shadow-lg p-1">
                                             <button
                                             onClick={() => {
-                                                console.log("Report user");
                                                 setShowReportMenu(false);
+                                                setShowReportModal(true);
                                             }}
                                             className="cursor-pointer w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg transition"
                                             >
@@ -312,6 +316,12 @@ export default function ProfileCard({
                         </button>
                     </div> 
                 )}
+                <ReportUserModal
+                    isOpen={showReportModal}
+                    onClose={() => setShowReportModal(false)}
+                    reporteeUid={reporteeUid}
+                    reporteeName={name}
+                />
             </div>
                 
        

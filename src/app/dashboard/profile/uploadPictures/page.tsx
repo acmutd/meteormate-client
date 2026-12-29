@@ -189,7 +189,7 @@ export default function UploadPicturesPage() {
 
             if (compressedFile.size > 1024 * 1024) {
                 setCompressionError(
-                    "Image is too complex to compress under 1MB. Please try a simpler photo.",
+                    "Choose a smaller image.",
                 );
                 return;
             }
@@ -208,7 +208,7 @@ export default function UploadPicturesPage() {
             });
         } catch (error) {
             console.error("Image compression/preview failed:", error);
-            setCompressionError("Failed to process image. Please try a different photo.");
+            setCompressionError("Unable to load image. Try another image.");
             toast({
                 type: "error",
                 title: "Preview failed",

@@ -3,6 +3,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { isValidPhoto } from "@/utils/profilePhotos";
 
 type StackedCarouselProps = {
     images?: string[]; // backend URLs will come here
@@ -18,7 +19,7 @@ export default function StackedCarousel({
     altPrefix = "Profile photo",
 }: StackedCarouselProps) {
 
-    const safeImages = useMemo(() => images ?? [], [images]);
+    const safeImages = useMemo(() => (images ?? []).filter(isValidPhoto), [images]);
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAnimating, setIsAnimating] = useState(false);

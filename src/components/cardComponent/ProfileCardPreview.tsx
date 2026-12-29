@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import StackedCarousel from "@/components/cardComponent/imageCarousel";
 import { cn } from "@/utils/cn";
+import { isValidPhoto } from "@/utils/profilePhotos";
 
 type Tag = {
     label: string;
@@ -23,11 +24,7 @@ export default function ProfileCardPreview({
     tags = [],
     bio,
 }: ProfileCardPreviewProps) {
-    const safeImages = useMemo(
-        () => (images ?? []).filter((img): img is string => typeof img === "string" && img.length > 0),
-        [images]
-    );
-    const hasImages = safeImages.length > 0;
+    const hasImages = images?.some(isValidPhoto);
 
     return (
         <div className="w-full flex-1 max-w-md sm:max-w-xl lg:max-w-195 relative flex flex-col cursor-default select-none">
@@ -36,7 +33,7 @@ export default function ProfileCardPreview({
                     <div className="relative rounded-[22px] overflow-hidden bg-gray-100">
                         {hasImages ? (
                             <div className="w-full">
-                                <StackedCarousel images={safeImages} altPrefix={name} />
+                                <StackedCarousel images={images} altPrefix={name} />
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center text-gray-400 p-8 text-center h-95">
