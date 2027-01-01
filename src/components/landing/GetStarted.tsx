@@ -24,9 +24,9 @@ export default function GetStarted() {
             className="min-h-screen text-white flex flex-col items-center justify-center"
         >
             <div className="flex w-full flex-col items-center px-6 text-center">
-                <p className="text-xl sm:text-2xl md:text-3xl font-light">* more than just a match</p>
-                <h3 className="outfit-bold text-4xl sm:text-5xl md:text-6xl text-balance">Find The <span className="bg-[linear-gradient(90deg,#FF9100_23.08%,#FFC94C_65.87%)] bg-clip-text text-transparent">Perfect</span> Roommate</h3>
-                <p className="text-lg sm:text-2xl md:text-3xl font-light text-center text-pretty w-full max-w-[960px]">Whether you’re an early bird or a night owl, a neat freak or a cozy creative. MeteorMate will help you find someone who fits your vibe.</p>
+                <p className="text-lg sm:text-xs md:text-sm lg:text-lg xl:text-xl 2xl:text-2xl font-light">* more than just a match</p>
+                <h3 className="outfit-bold text-4xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl text-balance">Find The <span className="bg-[linear-gradient(90deg,#FF9100_23.08%,#FFC94C_65.87%)] bg-clip-text text-transparent">Perfect</span> Roommate</h3>
+                <p className="text-lg sm:text-xs md:text-sm lg:text-lg xl:text-xl 2xl:text-2xl font-light text-center text-pretty w-full max-w-[960px]">Whether you’re an early bird or a night owl, a neat freak or a cozy creative. MeteorMate will help you find someone who fits your vibe.</p>
             </div>
 
             {/*Grid for features*/}
@@ -64,7 +64,7 @@ export default function GetStarted() {
                         }
                     }}
                     disabled={isNavigating}
-                    className="outfit-regular text-xl text-black w-[234px] h-[66px] rounded-[16px] border border-[#FFAA64] bg-gradient-to-r from-[#FF9100] via-[#FF9100] via-[35.1%] to-[#FFC94C] [background-clip:padding-box] bg-gradient-to-br from-primary to-secondary hover:opacity-80 transition-opacity duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="outfit-regular text-base sm:text-xs md:text-sm lg:text-base 2xl:text-lg text-black w-[234px] h-[66px] rounded-[16px] border border-[#FFAA64] bg-gradient-to-r from-[#FF9100] via-[#FF9100] via-[35.1%] to-[#FFC94C] [background-clip:padding-box] bg-gradient-to-br from-primary to-secondary hover:opacity-80 transition-opacity duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                     {isNavigating && <LoadingSpinner size="sm" />}
                     Start Your Search!
