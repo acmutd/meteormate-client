@@ -7,7 +7,8 @@ import LoadingSpinner from "../LoadingSpinner";
 
 export default function Navbar() {
     const router = useRouter();
-    const [isNavigating, setIsNavigating] = useState(false);
+    const [pendingAction, setPendingAction] = useState<"login" | "signUp" | null>(null);
+    const isNavigating = pendingAction !== null;
     const [scrollOffset, setScrollOffset] = useState(-96);
     const headerRef = useRef<HTMLElement | null>(null);
 
@@ -56,9 +57,6 @@ export default function Navbar() {
                         >
                             MeteorMate
                         </h1>
-                        <span className="self-end text-right text-[11px] font-normal text-white/70 sm:text-[13px]" style={{ fontFamily: "var(--font-inter)" }}>
-                            Powered by ACM Dev
-                        </span>
                     </div>
                 </button>
 
@@ -99,13 +97,13 @@ export default function Navbar() {
                         }}
                         onClick={() => {
                             if (!isNavigating) {
-                                setIsNavigating(true);
+                                setPendingAction("login");
                                 router.push("/authentication");
                             }
                         }}
                         disabled={isNavigating}
                     >
-                        {isNavigating && <LoadingSpinner size="sm" className="border-white" />}
+                        {pendingAction === "login" && <LoadingSpinner size="sm" className="border-white" />}
                         Login
                     </button>
                     <button
@@ -114,13 +112,13 @@ export default function Navbar() {
                         style={{ fontFamily: "var(--font-outfit)" }}
                         onClick={() => {
                             if (!isNavigating) {
-                                setIsNavigating(true);
+                                setPendingAction("signUp");
                                 router.push("/authentication/createAccount");
                             }
                         }}
                         disabled={isNavigating}
                     >
-                        {isNavigating && <LoadingSpinner size="sm" className="border-black" />}
+                        {pendingAction === "signUp" && <LoadingSpinner size="sm" className="border-black" />}
                         Sign up
                     </button>
                 </nav>
@@ -137,7 +135,7 @@ export default function Navbar() {
                         }}
                         onClick={() => {
                             if (!isNavigating) {
-                                setIsNavigating(true);
+                                setPendingAction("login");
                                 router.push("/authentication");
                             }
                         }}
@@ -151,7 +149,7 @@ export default function Navbar() {
                         style={{ fontFamily: "var(--font-outfit)" }}
                         onClick={() => {
                             if (!isNavigating) {
-                                setIsNavigating(true);
+                                setPendingAction("signUp");
                                 router.push("/authentication/createAccount");
                             }
                         }}

@@ -180,7 +180,7 @@ export default function CreateAccountPage() {
     );
 
     return (
-        <LogoBox logoSrc="/MM_logo_V2.svg" logoAlt="MeteorMate Logo">
+        <LogoBox logoSrc="/MM_logo_V2.svg" logoAlt="MeteorMate Logo" compact>
             <button
                 onClick={router.back}
                 className="absolute top-8 left-5 p-2 rounded-full text-zinc-600 hover:bg-zinc-400/10 border border-white/10 hover:border-primary-hover/30 transition-colors"
@@ -206,7 +206,7 @@ export default function CreateAccountPage() {
             <div className="w-full flex flex-col items-center">
                 {/* Title + subtitle */}
                 <div className="flex flex-col justify-center items-center text-center w-[clamp(10rem,55vh,25rem)]">
-                    <h1 className="font-urbanist font-semibold text-black text-[clamp(20px,5vh,30px)] pt-6">
+                    <h1 className="font-urbanist font-semibold text-black text-[clamp(20px,5vh,30px)] pt-4">
                         Create an Account
                     </h1>
                     <p className="font-urbanist font-light text-zinc-500 text-[clamp(7px,2vh,12px)]">
@@ -217,8 +217,8 @@ export default function CreateAccountPage() {
                 {/* Glass card container */}
                 <div className="w-full flex justify-center items-center">
                     <div
-                        className="w-[92%] sm:w-[80%] max-w-md rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-6">
-                        <form onSubmit={onSubmit} className="flex flex-col text-left space-y-4">
+                        className="w-[92%] sm:w-[80%] max-w-md rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-4">
+                        <form onSubmit={onSubmit} className="flex flex-col text-left space-y-2">
                             <EmailInput
                                 value={email}
                                 onChange={handleEmailChange}
@@ -282,7 +282,7 @@ export default function CreateAccountPage() {
                                 type="submit"
                                 disabled={!canSubmit}
                                 className={[
-                                    "mt-4 -mb-4 py-2 px-6 rounded-3xl",
+                                    "mt-2 -mb-4 py-2 px-6 rounded-3xl",
                                     "transition-all duration-200 flex items-center justify-center gap-2",
                                     "border font-medium",
                                     !canSubmit

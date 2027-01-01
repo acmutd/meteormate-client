@@ -88,9 +88,6 @@ export default function ContactUs() {
 
                 <div className="mt-5 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-4 outfit-regular text-xs text-white/50 md:flex-row">
                     <span className="text-center md:flex-1 md:text-left">© 2025 Meteor Mate UTD. All rights reserved</span>
-                    <a className="text-center transition-colors hover:text-white/70 md:flex-1" href="https://acmutd.co/development">
-                        Powered by ACM Development
-                    </a>
                     <div className="flex justify-center gap-8 md:flex-1 md:justify-end">
                         <button className="transition-colors hover:text-white/70" onClick={() => router.push("/privacy")}>
                             Privacy

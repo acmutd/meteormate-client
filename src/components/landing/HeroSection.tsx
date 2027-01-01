@@ -12,16 +12,6 @@ export default function HeroSection() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 sm:gap-3 md:gap-4 lg:gap-6">
                     <div className="flex flex-col items-start text-left shrink-0 sm:w-[250px] md:w-[300px] lg:w-[360px] xl:w-[440px] 2xl:w-auto 2xl:max-w-xl">
 
-                        {/* Badge */}
-                        <div
-                            className="inline-flex items-center gap-2 px-3 py-1 lg:px-4 lg:py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-[11px] lg:text-xs font-semibold text-primary mb-5 md:mb-6 lg:mb-7 2xl:mb-8">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inset-0 rounded-full bg-primary opacity-75"/>
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"/>
-                            </span>
-                            Powered by ACM Development
-                        </div>
-
                         <h1 className="text-4xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-black tracking-[-0.03em] mb-4 md:mb-5 2xl:mb-6 leading-[1.1]">
                             <span className="bg-gradient-to-r from-white via-white/95 to-zinc-200 bg-clip-text text-transparent">Find your</span>
                             <br/>

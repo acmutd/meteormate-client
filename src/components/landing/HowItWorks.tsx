@@ -146,8 +146,8 @@ export default function HowItWorks() {
             className="w-full py-24 md:py-32"
         >
             <div className="mb-12 text-center text-white">
-                <h2 className="outfit-bold mb-4 text-7xl font-bold">How MeteorMate Works</h2>
-                <p className="outfit font-light text-3xl">
+                <h2 className="outfit-bold mb-4 text-4xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-bold">How MeteorMate Works</h2>
+                <p className="outfit font-light text-lg sm:text-xs md:text-sm lg:text-lg xl:text-xl 2xl:text-2xl">
                     You&apos;re just a few steps away from finding your perfect match
                 </p>
             </div>
