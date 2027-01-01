@@ -57,9 +57,6 @@ export default function Navbar() {
                         >
                             MeteorMate
                         </h1>
-                        <span className="self-end text-right text-[11px] font-normal text-white/70 sm:text-[13px]" style={{ fontFamily: "var(--font-inter)" }}>
-                            Powered by ACM Dev
-                        </span>
                     </div>
                 </button>
 
