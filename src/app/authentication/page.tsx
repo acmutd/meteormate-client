@@ -135,7 +135,7 @@ export default function LoginPage() {
     };
 
     return (
-        <LogoBox logoSrc="/MM_logo_V2.svg" logoAlt="MeteorMate Logo">
+        <LogoBox logoSrc="/MM_logo_V2.svg" logoAlt="MeteorMate Logo" compact>
             {/* Back arrow */}
             <button
                 onClick={() => router.push("/")}
@@ -174,7 +174,7 @@ export default function LoginPage() {
 
                 {/* Glass Card */}
                 <div
-                    className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-6 sm:p-8">
+                    className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md p-5">
                     {created && (
                         <div
                             className="mb-6 rounded-md border border-primary/20 bg-primary/10 p-3 text-sm text-primary text-center"
